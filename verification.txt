@@ -1,0 +1,25 @@
+>>> Starting SKAB Analysis...
+[1] Loading Data...
+    Loaded 46806 samples. Features: 8
+
+=== Experiment 1: Random Split (Baseline) ===
+XGBoost: F1=0.9182, Recall=0.8956
+Random Forest: F1=0.9119, Recall=0.8676
+SVM: F1=0.2231, Recall=0.1274
+[Plot] Saved results/model_comparison.png
+[3] Analyzing Feature Importances...
+[Plot] Saved results/xgb_gain_importance.png
+[Plot] Saved results/rf_feature_importance.png
+[Plot] Saved results/svm_coefficients.png
+
+=== Experiment 3: Feature Importance Correlation ===
+Spearman Correlation (Gain vs SHAP): 0.9048
+[Plot] Saved results/shap_summary_xgb.png
+
+=== Experiment 2: Group Split (5-Fold Validation) ===
+XGBoost (5-Fold Group): Mean F1=0.8080 ± 0.0621
+Random Forest (5-Fold Group): Mean F1=0.8154 ± 0.0447
+[Plot] Saved results/split_effect.png
+[Plot] Saved results/xgb_pr_curve_group_split.png
+
+>>> Analysis Completed Successfully. All results in 'results/'

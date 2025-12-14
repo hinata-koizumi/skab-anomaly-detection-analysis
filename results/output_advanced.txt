@@ -1,0 +1,64 @@
+Loading data...
+Data loaded. Shape: (46806, 12)
+Class Balance: Normal=33739 (72.1%), Anomaly=13067 (27.9%)
+
+=== Experiment A: Random Stratified Split ===
+
+--- XGBoost (Random Split) ---
+Accuracy: 0.9555
+F1 Score: 0.9182
+PR-AUC:   0.9813
+Confusion Matrix from XGBoost (Random Split):
+[[6604  144]
+ [ 273 2341]]
+
+=== Experiment B: Group Split (File-based) ===
+Group Split Train Size: (39490, 8), Test Size: (7316, 8)
+
+--- XGBoost (Group Split) ---
+Accuracy: 0.8192
+F1 Score: 0.7143
+PR-AUC:   0.7747
+Confusion Matrix from XGBoost (Group Split):
+[[4339  583]
+ [ 740 1654]]
+
+--- Random Forest (Group Split) ---
+Accuracy: 0.8569
+F1 Score: 0.7649
+PR-AUC:   0.7720
+Confusion Matrix from Random Forest (Group Split):
+[[4566  356]
+ [ 691 1703]]
+
+=== Experiment C: SVM Improvements (Group Split) ===
+
+--- SVM (Standard) ---
+Accuracy: 0.7033
+F1 Score: 0.1704
+PR-AUC:   0.5682
+Confusion Matrix from SVM (Standard):
+[[4922    0]
+ [2171  223]]
+
+--- SVM (Balanced) ---
+Accuracy: 0.5637
+F1 Score: 0.4726
+PR-AUC:   0.5822
+Confusion Matrix from SVM (Balanced):
+[[2694 2228]
+ [ 964 1430]]
+
+=== Experiment D: Importance Correlation (XGBoost Group Split) ===
+Spearman Correlation between Gain and SHAP: 0.9286
+
+--- Feature Ranking Comparison ---
+               Feature      Gain  SHAP_mean  Gain_Rank  SHAP_Rank
+7  Volume Flow RateRMS  0.476360   2.185764        1.0        1.0
+5         Thermocouple  0.109324   1.691469        3.0        2.0
+4          Temperature  0.078081   1.146696        4.0        3.0
+1    Accelerometer2RMS  0.254572   0.649068        2.0        4.0
+0    Accelerometer1RMS  0.053519   0.472011        5.0        5.0
+2              Current  0.011520   0.113671        6.0        6.0
+6              Voltage  0.009405   0.096486        7.0        7.0
+3             Pressure  0.007219   0.030809        8.0        8.0
